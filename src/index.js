@@ -1,15 +1,8 @@
 import * as constants from './constants';
 
-import {
-  jday,
-  invjday,
-} from './ext';
+import { jday, invjday } from './ext';
 import twoline2satrec from './io';
-import {
-  propagate,
-  sgp4,
-  gstime,
-} from './propagation';
+import { propagate, sgp4, gstime } from './propagation';
 
 import dopplerFactor from './dopplerFactor';
 
@@ -23,8 +16,17 @@ import {
   ecfToLookAngles,
 } from './transforms';
 
-export default {
-  version: '1.4.0',
+const gstimeFromJday = (...args) => {
+  console.warn('gstimeFromJday is deprecated, use gstime instead.'); // eslint-disable-line no-console
+  return gstime(...args);
+};
+
+const gstimeFromDate = (...args) => {
+  console.warn('gstimeFromDate is deprecated, use gstime instead.'); // eslint-disable-line no-console
+  return gstime(...args);
+};
+
+export {
   constants,
 
   // Propagation
@@ -33,14 +35,8 @@ export default {
   twoline2satrec,
 
   gstime,
-  gstimeFromJday: (...args) => {
-    console.warn('gstimeFromJday is deprecated, use gstime instead.'); // eslint-disable-line no-console
-    return gstime(...args);
-  },
-  gstimeFromDate: (...args) => {
-    console.warn('gstimeFromDate is deprecated, use gstime instead.'); // eslint-disable-line no-console
-    return gstime(...args);
-  },
+  gstimeFromJday,
+  gstimeFromDate,
   jday,
   invjday,
 
