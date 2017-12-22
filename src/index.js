@@ -1,42 +1,53 @@
-import constants from './constants';
+import * as constants from './constants';
 
-import degreesLat from './transforms/degreesLat';
-import degreesLong from './transforms/degreesLong';
-import eciToEcf from './transforms/eciToEcf';
-import ecfToEci from './transforms/ecfToEci';
-import eciToGeodetic from './transforms/eciToGeodetic';
-import ecfToLookAngles from './transforms/ecfToLookAngles';
-import geodeticToEcf from './transforms/geodeticToEcf';
+import { jday, invjday } from './ext';
+import twoline2satrec from './io';
+import { propagate, sgp4, gstime } from './propagation';
 
 import dopplerFactor from './dopplerFactor';
 
-import gstime from './gstime/gstime';
-import jday from './gstime/jday';
+import {
+  degreesLat,
+  degreesLong,
+  geodeticToEcf,
+  eciToGeodetic,
+  eciToEcf,
+  ecfToEci,
+  ecfToLookAngles,
+} from './transforms';
 
-import propagate from './propagate/propagate';
-import twoline2satrec from './propagate/twoline2satrec';
-import sgp4 from './sgp4';
+const gstimeFromJday = (...args) => {
+  console.warn('gstimeFromJday is deprecated, use gstime instead.'); // eslint-disable-line no-console
+  return gstime(...args);
+};
 
-export default {
-  version: '1.4.0',
+const gstimeFromDate = (...args) => {
+  console.warn('gstimeFromDate is deprecated, use gstime instead.'); // eslint-disable-line no-console
+  return gstime(...args);
+};
+
+export {
   constants,
+
+  // Propagation
+  propagate,
+  sgp4,
+  twoline2satrec,
+
+  gstime,
+  gstimeFromJday,
+  gstimeFromDate,
+  jday,
+  invjday,
+
+  dopplerFactor,
 
   // Coordinate transforms
   degreesLat,
   degreesLong,
+  geodeticToEcf,
+  eciToGeodetic,
   eciToEcf,
   ecfToEci,
-  eciToGeodetic,
   ecfToLookAngles,
-  geodeticToEcf,
-
-  dopplerFactor,
-
-  gstimeFromJday: gstime,
-  gstimeFromDate: (...args) => gstime(jday(...args)),
-  jday,
-
-  propagate,
-  twoline2satrec,
-  sgp4,
 };
