@@ -2775,49 +2775,6 @@ exports[`sgp4catalog 01 (1 — 500) satellite   978 measurements 5`] = `
 }
 `;
 
-exports[`sgp4catalog 01 (1 — 500) satellite  0000 measurements 1`] = `
-{
-  "position": {
-    "x": 7502.8247382780455,
-    "y": -3261.6017969435115,
-    "z": 0.0018869169812070286,
-  },
-  "velocity": {
-    "x": 3.4844533417194734,
-    "y": 4.8318881749181575,
-    "z": 3.9668858658984503,
-  },
-}
-`;
-
-exports[`sgp4catalog 01 (1 — 500) satellite  0000 measurements 2`] = `
-[
-  false,
-  false,
-]
-`;
-
-exports[`sgp4catalog 01 (1 — 500) satellite  0000 measurements 3`] = `
-[
-  false,
-  false,
-]
-`;
-
-exports[`sgp4catalog 01 (1 — 500) satellite  0000 measurements 4`] = `
-[
-  false,
-  false,
-]
-`;
-
-exports[`sgp4catalog 01 (1 — 500) satellite  0000 measurements 5`] = `
-[
-  false,
-  false,
-]
-`;
-
 exports[`sgp4catalog 01 (1 — 500) satellite  1272 measurements 1`] = `
 {
   "position": {
@@ -4764,6 +4721,81 @@ exports[`sgp4catalog 01 (1 — 500) satellite  2653 measurements 5`] = `
     "x": -3.142315989627793,
     "y": 0.27238770572153015,
     "z": 0.26729474920863655,
+  },
+}
+`;
+
+exports[`sgp4catalog 01 (1 — 500) satellite 00005 measurements 1`] = `
+{
+  "position": {
+    "x": 7502.8247382780455,
+    "y": -3261.6017969435115,
+    "z": 0.0018869169812070286,
+  },
+  "velocity": {
+    "x": 3.4844533417194734,
+    "y": 4.8318881749181575,
+    "z": 3.9668858658984503,
+  },
+}
+`;
+
+exports[`sgp4catalog 01 (1 — 500) satellite 00005 measurements 2`] = `
+{
+  "position": {
+    "x": -6876.650920683892,
+    "y": -1373.988402535702,
+    "z": -2777.152735816334,
+  },
+  "velocity": {
+    "x": 3.555501991336304,
+    "y": -6.213921634066258,
+    "z": -2.865380363673978,
+  },
+}
+`;
+
+exports[`sgp4catalog 01 (1 — 500) satellite 00005 measurements 3`] = `
+{
+  "position": {
+    "x": -2155.9757973387427,
+    "y": 8552.890618542095,
+    "z": 4655.195617168388,
+  },
+  "velocity": {
+    "x": -5.348192754026543,
+    "y": -0.8720987974264633,
+    "z": -2.0808073179277273,
+  },
+}
+`;
+
+exports[`sgp4catalog 01 (1 — 500) satellite 00005 measurements 4`] = `
+{
+  "position": {
+    "x": 8108.507828460225,
+    "y": 2708.5589371851283,
+    "z": 4063.7957055139796,
+  },
+  "velocity": {
+    "x": -1.9386238402362868,
+    "y": 5.2254430994848855,
+    "z": 2.630608942395869,
+  },
+}
+`;
+
+exports[`sgp4catalog 01 (1 — 500) satellite 00005 measurements 5`] = `
+{
+  "position": {
+    "x": 240.8091890625521,
+    "y": -6062.086162396053,
+    "z": -3618.136396483955,
+  },
+  "velocity": {
+    "x": 7.898172371772223,
+    "y": -1.0969775314622157,
+    "z": 1.7398235541278588,
   },
 }
 `;
