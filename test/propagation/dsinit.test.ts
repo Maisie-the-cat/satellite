@@ -1,5 +1,6 @@
-import dsinit from '../../compiled/propagation/dsinit';
-import dsOptionSets from './dsinit.json';
+import { describe, it, expect } from 'vitest';
+import { dsinit } from '../../src/propagation/dsinit.js';
+import dsOptionSets from './dsinit.json' with { type: 'json' };
 
 describe('Initialize Resonance Terms', () => {
   it('Geopotential Resonance for 12 Hour Orbits', () => {

@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import {
   degreesLat,
   degreesLong,
@@ -8,9 +9,9 @@ import {
   eciToEcf,
   ecfToEci,
   ecfToLookAngles,
-} from '../dist/satellite';
-import compareVectors from './compareVectors';
-import transformData from './transforms.json';
+} from '../src/transforms.js';
+import { compareVectors } from './compareVectors.js';
+import transformData from './transforms.json' with { type: 'json' };
 
 const numDigits = 6;
 

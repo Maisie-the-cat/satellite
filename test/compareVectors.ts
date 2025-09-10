@@ -1,4 +1,10 @@
-export default function compareVectors(vector1, vector2, numDigits) {
+import { expect } from 'vitest';
+
+export function compareVectors(
+  vector1: { x: number; y: number; z: number },
+  vector2: { x: number; y: number; z: number },
+  numDigits?: number,
+) {
   if (!numDigits) {
     expect(vector1.x).toEqual(vector2.x);
     expect(vector1.y).toEqual(vector2.y);

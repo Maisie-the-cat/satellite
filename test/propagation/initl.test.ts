@@ -1,4 +1,5 @@
-import initl from '../../compiled/propagation/initl';
+import { describe, it, expect } from 'vitest';
+import { initl } from '../../src/propagation/initl.js';
 
 describe('Propagator Initialization', () => {
   it('Legacy Sidereal Time Calculations', () => {
@@ -10,7 +11,7 @@ describe('Propagator Initialization', () => {
       no: 0.0037028783237264057,
       opsmode: 'a',
       satn: '00001',
-    };
+    } as const;
     const results = initl(options);
     expect(results.ainv).toBeCloseTo(0.1353414893496189);
     expect(results.ao).toBeCloseTo(7.3887172721793);

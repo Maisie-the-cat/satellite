@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import {
   pi,
   twoPi,
@@ -14,13 +15,13 @@ import {
   j4,
   j3oj2,
   x2o3,
-} from '../compiled/constants';
+} from '../src/constants.js';
 
-import { jday, invjday } from '../compiled/ext';
-import { twoline2satrec, json2satrec } from '../compiled/io';
-import { propagate, sgp4, gstime } from '../compiled/propagation';
+import { jday, invjday } from '../src/ext.js';
+import { twoline2satrec, json2satrec } from '../src/io.js';
+import { propagate, sgp4, gstime } from '../src/propagation.js';
 
-import dopplerFactor from '../compiled/dopplerFactor';
+import { dopplerFactor } from '../src/dopplerFactor.js';
 
 import {
   radiansToDegrees,
@@ -34,12 +35,12 @@ import {
   eciToEcf,
   ecfToEci,
   ecfToLookAngles,
-} from '../compiled/transforms';
+} from '../src/transforms.js';
 
-import * as es from '../compiled/index';
-import umd from '../compiled/indexUmd';
+import * as es from '../src/index.js';
+import umd from '../src/indexUmd.js';
 
-function checkConstants(constants) {
+function checkConstants(constants: typeof es.constants) {
   expect(constants.pi).toEqual(pi);
   expect(constants.twoPi).toEqual(twoPi);
   expect(constants.deg2rad).toEqual(deg2rad);
@@ -57,7 +58,7 @@ function checkConstants(constants) {
   expect(constants.x2o3).toEqual(x2o3);
 }
 
-function checkTransforms(transforms) {
+function checkTransforms(transforms: typeof es) {
   expect(transforms.radiansToDegrees).toEqual(radiansToDegrees);
   expect(transforms.degreesToRadians).toEqual(degreesToRadians);
   expect(transforms.degreesLat).toEqual(degreesLat);
@@ -71,7 +72,7 @@ function checkTransforms(transforms) {
   expect(transforms.ecfToLookAngles).toEqual(ecfToLookAngles);
 }
 
-function checkExports(namespace) {
+function checkExports(namespace: typeof es | typeof umd) {
   it('constants', () => checkConstants(namespace.constants));
   it('twoline2satrec', () => expect(namespace.twoline2satrec).toEqual(twoline2satrec));
   it('json2satrec', () => expect(namespace.json2satrec).toEqual(json2satrec));

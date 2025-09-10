@@ -1,9 +1,14 @@
-import compareVectors from './compareVectors';
+import {
+  describe, it, expect, beforeAll,
+} from 'vitest';
+import { compareVectors } from './compareVectors.js';
 
-import { jday, invjday, twoline2satrec, propagate, gstime } from '../dist/satellite';
+import {
+  jday, invjday, twoline2satrec, propagate, gstime,
+} from '../src/index.js';
 
 describe('Julian date / time', () => {
-  let now;
+  let now: Date;
   beforeAll(() => {
     now = new Date();
   });
@@ -87,7 +92,7 @@ describe('Julian date / time', () => {
     it('date to jday and inverse conversion', () => {
       const jd = jday(now);
       const expected = (now.getTime() - now.getMilliseconds()) / 1000;
-      expect(invjday(jd).getTime() / 1000).toEqual(expected);
+      expect((invjday(jd) as Date).getTime() / 1000).toEqual(expected);
     });
   });
 
@@ -122,7 +127,10 @@ describe('Julian date / time', () => {
       date.getUTCSeconds(),
     );
 
-    compareVectors(propagationByDate.position, propagationByDateItems.position);
-    compareVectors(propagationByDate.velocity, propagationByDateItems.velocity);
+    expect(propagationByDate).not.toBeNull();
+    expect(propagationByDateItems).not.toBeNull();
+
+    compareVectors(propagationByDate!.position, propagationByDateItems!.position);
+    compareVectors(propagationByDate!.velocity, propagationByDateItems!.velocity);
   });
 });

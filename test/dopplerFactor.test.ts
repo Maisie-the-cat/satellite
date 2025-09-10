@@ -1,4 +1,5 @@
-import { dopplerFactor } from '../dist/satellite';
+import { describe, it, expect } from 'vitest';
+import { dopplerFactor } from '../src/dopplerFactor.js';
 
 const numDigits = 8;
 
